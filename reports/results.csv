@@ -1,1 +1,5 @@
 experiment,task,model,split,accuracy,macro_f1,notes
+1,skin_type,majority_class,valid,0.439,0.203,always predicts normal
+2,skin_type,hog_colour_svm,valid,0.553,0.533,128px HSV histogram + HOG
+3,skin_type,mobilenetv2_frozen,valid,0.506,0.454,stage 1; base frozen
+4,skin_type,mobilenetv2_finetuned,valid,,0.704,stage 2; last 50 layers unfrozen; lr 1e-5
