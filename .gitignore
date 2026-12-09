@@ -1,0 +1,27 @@
+# Data and private photos (never commit)
+data/*
+!data/.gitkeep
+my_photos/*
+!my_photos/.gitkeep
+*.zip
+
+# Secrets
+.env
+kaggle.json
+*.key
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Large training artifacts (keep only final models)
+checkpoints/
+*.h5

@@ -1,0 +1,11 @@
+gradio
+tensorflow-cpu
+numpy
+pillow
+opencv-python-headless
+scikit-learn
+scikit-image
+pandas
+imagehash
+matplotlib
+pytest
