@@ -15,4 +15,8 @@
 - Results: skin type test macro-F1 0.659 (target 0.70 not met), acne test F1 0.993 (with source caveat)
 - Next: quality check, predict.py, tests, Gradio app
 ## Week 14
+## Week 14
+- Done: quality check, predict function, 12 tests passing, Streamlit app deployed on Streamlit Community Cloud (Hugging Face Gradio Spaces became paid)
+- Problems: HF needed a paid plan; repo made public for deployment; OpenCV 5 broke the face detector (pinned 4.11)
+- Next: real photo checks, response time, usability test, report
 ## Week 15

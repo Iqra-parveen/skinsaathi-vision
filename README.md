@@ -4,7 +4,7 @@ Skin type (oily / dry / normal) and acne (acne / clear) image analysis using
 transfer learning (MobileNetV2). MVP of the SkinSaathi skincare app.
 **Guidance only. Not a medical diagnosis.**
 
-- **Live demo:** <add Hugging Face Space link>
+- **Live demo:** <https://skinsaathi-vision.streamlit.app/>
 - **Author:** Iqra Parveen (4605-FOC/BSSE/F23(A))
 - **Track:** B (Product)
 
