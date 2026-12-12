@@ -1,0 +1,6 @@
+scikit-learn
+scikit-image
+pandas
+imagehash
+matplotlib
+pytest
