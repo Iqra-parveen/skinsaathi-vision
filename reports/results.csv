@@ -9,3 +9,5 @@ experiment,task,model,split,accuracy,macro_f1,notes
 8,skin_type,hog_colour_svm,test,0.575,0.559,
 9,skin_type,mobilenetv2_finetuned,test,0.667,0.659,target 0.70 not met; gap to SVM 0.0999
 10,acne,mobilenetv2_finetuned,test,0.993,0.993,source-only probe 0.894; level-0 recall 1.00
+11,quality_check,blur80_dark45_bright200,new_photos,,,poor caught 98% (49/50); good wrongly flagged 10% (5/50); computer-made poor photos
+12,response_time,streamlit_hosted,10_requests,,,mean 0.53s; max 0.59s; target under 5s met; warm-up request excluded
