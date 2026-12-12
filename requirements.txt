@@ -1,5 +1,5 @@
-streamlit==YOUR_VERSION
-tensorflow-cpu==2.22.0
+streamlit
+tensorflow-cpu
 opencv-python-headless==4.11.0.86
 pillow
 numpy
