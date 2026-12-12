@@ -3,3 +3,9 @@ experiment,task,model,split,accuracy,macro_f1,notes
 2,skin_type,hog_colour_svm,valid,0.553,0.533,128px HSV histogram + HOG
 3,skin_type,mobilenetv2_frozen,valid,0.506,0.454,stage 1; base frozen
 4,skin_type,mobilenetv2_finetuned,valid,,0.704,stage 2; last 50 layers unfrozen; lr 1e-5
+5,acne,mobilenetv2_frozen,valid,0.991,0.991,source-only probe 0.894 so score may be inflated
+6,acne,mobilenetv2_finetuned,valid,0.998,0.998,source-only probe 0.894 so score may be inflated
+7,skin_type,majority_class,test,0.437,0.203,
+8,skin_type,hog_colour_svm,test,0.575,0.559,
+9,skin_type,mobilenetv2_finetuned,test,0.667,0.659,target 0.70 not met; gap to SVM 0.0999
+10,acne,mobilenetv2_finetuned,test,0.993,0.993,source-only probe 0.894; level-0 recall 1.00
