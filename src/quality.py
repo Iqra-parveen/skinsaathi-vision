@@ -5,8 +5,8 @@ import numpy as np
 _CASCADE = cv2.CascadeClassifier(
     cv2.data.haarcascades + "haarcascade_frontalface_default.xml")
 
-BLUR_THR = 100.0     # to be tuned on your own photos
-DARK_THR = 60
+BLUR_THR = 80.0     # to be tuned on your own photos
+DARK_THR = 45
 BRIGHT_THR = 200
 
 
