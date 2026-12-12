@@ -1,5 +1,7 @@
 """SkinSaathi Vision: Streamlit demo. All the logic lives in src/predict.py."""
+import platform
 import time
+from importlib.metadata import PackageNotFoundError, version
 
 import streamlit as st
 from PIL import Image, ImageOps
@@ -64,3 +66,15 @@ with right:
                 st.subheader("Care tips")
                 st.write(r["tips"])
             st.info(r["disclaimer"])
+
+# Library versions, so the report can state what the hosted app runs on
+with st.expander("About this app (library versions)"):
+    package_names = ["streamlit", "tensorflow-cpu", "tensorflow", "keras",
+                     "numpy", "pillow", "opencv-python-headless"]
+    lines = [f"Python {platform.python_version()}"]
+    for name in package_names:
+        try:
+            lines.append(f"{name} {version(name)}")
+        except PackageNotFoundError:
+            pass
+    st.code("\n".join(lines))
