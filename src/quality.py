@@ -1,13 +1,21 @@
-"""Photo quality check: blur, too dark, too bright, and a face check."""
+"""Photo quality check (blur, dark, bright) and face detection (YuNet)."""
+import threading
+
 import cv2
 import numpy as np
 
-_CASCADE = cv2.CascadeClassifier(
-    cv2.data.haarcascades + "haarcascade_frontalface_default.xml")
+from src import config
 
-BLUR_THR = 80.0     # to be tuned on your own photos
+BLUR_THR = 80.0
 DARK_THR = 45
 BRIGHT_THR = 200
+
+FACE_MODEL = config.MODELS_DIR / "face_detection_yunet_2023mar.onnx"
+FACE_SCORE = 0.9           # the detector must be at least 90% sure it is a face
+MIN_FACE_FRACTION = 0.05   # the face box must cover at least 5% of the photo
+
+_detector = None
+_lock = threading.Lock()   # the app can serve several users at once
 
 
 def _gray(img_rgb):
@@ -33,7 +41,27 @@ def check_quality(img_rgb, blur_thr=BLUR_THR, dark_thr=DARK_THR,
     return problems, {"blur": round(blur, 1), "brightness": round(mean, 1)}
 
 
+def _get_detector():
+    global _detector
+    if _detector is None:
+        if not FACE_MODEL.exists():
+            raise FileNotFoundError(f"Face model not found: {FACE_MODEL}")
+        _detector = cv2.FaceDetectorYN.create(
+            str(FACE_MODEL), "", (320, 320), FACE_SCORE, 0.3, 5000)
+    return _detector
+
+
 def has_face(img_rgb):
-    gray = _gray(img_rgb)
-    faces = _CASCADE.detectMultiScale(gray, 1.1, 5, minSize=(60, 60))
-    return len(faces) > 0
+    """True only if a face is found with high confidence and is big enough."""
+    h, w = img_rgb.shape[:2]
+    k = min(1.0, 640 / max(h, w))
+    small = cv2.resize(img_rgb, (max(1, int(w * k)), max(1, int(h * k))))
+    bgr = cv2.cvtColor(small, cv2.COLOR_RGB2BGR)
+    sh, sw = bgr.shape[:2]
+    with _lock:
+        detector = _get_detector()
+        detector.setInputSize((sw, sh))
+        _, faces = detector.detect(bgr)
+    if faces is None:
+        return False
+    return any(float(f[2]) * float(f[3]) >= MIN_FACE_FRACTION * sw * sh for f in faces)
