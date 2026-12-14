@@ -6,7 +6,19 @@ import numpy as np
 from PIL import Image, ImageOps
 from src.quality import has_face
 
-for f in sorted(Path("my_photos/extra").glob("*")):
-    if f.suffix.lower() in {".jpg", ".jpeg", ".png"}:
+folder = Path("my_photos/extra")
+print("Looking in:", folder.resolve())
+if not folder.exists():
+    raise SystemExit("Folder not found. Make it with: mkdir my_photos\\extra")
+
+files = sorted(p for p in folder.iterdir() if p.is_file())
+if not files:
+    raise SystemExit("The folder is empty. Put the pictures in it.")
+
+for f in files:
+    try:
         arr = np.array(ImageOps.exif_transpose(Image.open(f)).convert("RGB"))
-        print(f.name, "face:", has_face(arr))
+    except Exception as e:
+        print(f.name, "-> could not open this file:", e)
+        continue
+    print(f.name, "face:", has_face(arr))
